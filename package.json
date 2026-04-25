@@ -1,0 +1,68 @@
+{
+  "name": "@shengtongzhu/openclaw-guardian",
+  "version": "0.1.0",
+  "description": "OpenClaw Guardian — LLM-based intent-alignment review for tool calls. Blocks tool calls the user never requested, defending against prompt-injection attacks.",
+  "license": "MIT",
+  "author": "Shengtong Zhu",
+  "homepage": "https://github.com/ShengtongZhu/openclaw-guardian",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShengtongZhu/openclaw-guardian.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ShengtongZhu/openclaw-guardian/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "guardian",
+    "security",
+    "prompt-injection",
+    "tool-call-review",
+    "llm"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.4.23",
+      "minGatewayVersion": "2026.4.23"
+    },
+    "build": {
+      "openclawVersion": "2026.4.23",
+      "pluginSdkVersion": "2026.4.23"
+    }
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.4.23"
+  },
+  "dependencies": {
+    "@mariozechner/pi-ai": "0.70.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "openclaw": ">=2026.4.23",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
